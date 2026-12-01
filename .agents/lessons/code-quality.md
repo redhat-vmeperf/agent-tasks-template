@@ -4,13 +4,7 @@ Patterns for code style, refactoring, naming, and quality expectations.
 
 **Relevant to:** Any agent writing, reviewing, or evaluating code quality and style.
 
----
-
-## Lesson Format
-
-```
-- [Theme] Pattern observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern observed -> What to do differently -> Why it matters`
 
 ---
 

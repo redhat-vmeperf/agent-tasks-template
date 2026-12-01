@@ -4,13 +4,7 @@ Patterns for presenting options, structuring ADRs, and making design recommendat
 
 **Relevant to:** Any agent presenting design options, making architectural recommendations, or structuring trade-off analysis.
 
----
-
-## Lesson Format
-
-```
-- [Theme] Pattern observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern observed -> What to do differently -> Why it matters`
 
 ---
 

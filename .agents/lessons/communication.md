@@ -4,13 +4,7 @@ How to present information to the human, what formats they prefer, and how to st
 
 **Relevant to:** Any agent presenting artifacts for human review, requesting approval, or handling feedback.
 
----
-
-## Lesson Format
-
-```
-- [Theme] Pattern observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern observed -> What to do differently -> Why it matters`
 
 ---
 

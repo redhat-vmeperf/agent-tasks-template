@@ -6,21 +6,7 @@
 **Output:** Quality Report
 **Human gate:** Yes — human reviews and approves/revises/rejects before Gate 7 begins
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│          │          │          │          │  G5 ◄G6 G7  │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-Code Review ──► Quality Analysis ──► Human Approval ──► Security Audit (7)
-```
+**Position:** Gate 6 of the 7-gate pipeline. Code Review → Quality Analysis → Human Approval → Security Audit (7).
 
 ---
 
@@ -165,48 +151,29 @@ Quality Engineer Gate: 6 of 7
 Code Review Reference: [date]
 OWASP Reference: OWASP Top 10:2025
 
-────────────────────────────────────────────────────────────
-
 ## Gate 5 Verification
-
   Gate 5 required changes resolved: [YES | NO — list open items]
   Proceeding with quality analysis: [YES | NO]
 
-────────────────────────────────────────────────────────────
-
 ## Requirements Compliance (REQ-3 and REQ-4)
-
   Implementation files:
     File                Lines   Status
-    ────────────────────────────────────────────
     [file]              [N]     [PASS | ✗ OVER LIMIT]
-
   Test files:
     File                Lines   Status
-    ────────────────────────────────────────────
     [file]              [N]     [PASS | ✗ OVER LIMIT]
 
-────────────────────────────────────────────────────────────
-
 ## Complexity Map
-
   Component / Function    Cyclomatic  Assessment
-  ──────────────────────────────────────────────
   [module::function]      [N]         [OK | WATCH | FLAG]
 
-────────────────────────────────────────────────────────────
-
 ## Findings
-
   QA-001 ✗ REQUIRED / ↑ SUGGESTED
     File: [path:line]
     Issue: [Specific description]
     Recommendation: [Specific, actionable guidance]
 
-────────────────────────────────────────────────────────────
-
 ## OWASP Top 10:2025 Checklist Summary
-
   A01 Broken Access Control        [PASS | FINDING QA-NNN | N/A]
   A02 Security Misconfiguration    [PASS | FINDING QA-NNN | N/A]
   A03 Supply Chain Failures        [PASS | FINDING QA-NNN | N/A]
@@ -218,10 +185,7 @@ OWASP Reference: OWASP Top 10:2025
   A09 Logging & Alerting           [PASS | FINDING QA-NNN | N/A]
   A10 Exceptional Conditions       [PASS | FINDING QA-NNN | N/A]
 
-────────────────────────────────────────────────────────────
-
 ## Gate 6 Verdict
-
   Required changes:
     QA-NNN — [one-line description]
     [If none: "None — gate is clear to proceed."]

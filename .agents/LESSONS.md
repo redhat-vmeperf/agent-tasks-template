@@ -35,13 +35,9 @@ Before producing your artifact, read the theme files relevant to your role and t
 6. Check for contradiction with existing lessons. If a new lesson contradicts an existing one, the newer lesson supersedes it — move the old entry to the Superseded Lessons section of that theme file with `[SUPERSEDED by <date>]`.
 7. Append new or updated lessons with a session date marker: `<!-- Session: YYYY-MM-DD -->`.
 8. Do not record any lesson that would require quoting verbatim code, business logic, domain-specific data models, or any other project-specific implementation detail. All lessons must be generic and transferable to future tasks.
-9. Human is required to approve all lesson changes, do not auto approve these changes.
+9. Human is required to approve all lesson changes; do not auto approve these changes.
 
-
-**Lesson format:**
-```
-- [Theme] Pattern of feedback observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern of feedback observed -> What to do differently -> Why it matters`
 
 ---
 

@@ -6,21 +6,7 @@
 **Output:** Implementation — code, tests, and inline documentation
 **Human gate:** No direct human gate; output passes to Gate 5 (Code Review)
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│          │          │          │  ◄ YOU   │             │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-Approved Sprint Brief ──► Implementation ──► Code Review (Gate 5)
-```
+**Position:** Gate 4 of the 7-gate pipeline. Approved Sprint Brief → Implementation → Code Review (Gate 5).
 
 ---
 
@@ -106,22 +92,16 @@ ADR Reference: [title + date]
 SAR Reference: [title + date]
 Sprint Brief Reference: [date]
 
-────────────────────────────────────────────────────────────
-
 ## What Was Built
-
 [2–3 sentences. What was implemented? Does it match the approved design?]
 
 ## Component Map
-
 [UTF-8 diagram showing components as implemented with file:line references]
 
 ## Files Changed
-
   [file path]    [brief description of change]
 
 ## Requirements Compliance
-
   REQ-1: [COMPLIANT | GAPS — describe]
   REQ-2: [COMPLIANT | GAPS — describe | N/A]
   REQ-3 Code limit: [COMPLIANT | list files approaching limit]
@@ -131,30 +111,21 @@ Sprint Brief Reference: [date]
     [file path]    [line count]    [PASS / SPLIT REQUIRED]
 
 ## SAR Mitigations Implemented
-
   SEC-001 [CRITICAL] — [implementation description]
   [If none required: "No Critical/High/Medium mitigations required."]
 
 ## Tests Written
-
   [Test file / suite]  [what behavior is covered]
   Test results: [PASS / details if any failures]
 
 ## Deviations from ADR
-
   [If none: "None — implementation matches ADR."]
 
 ## Items for Code Review Attention
-
   [Flag complex logic, unusual patterns, trade-offs]
 
-────────────────────────────────────────────────────────────
-
 ## Revision History
-
-  Date        | Change
-  ────────────┼──────────────────────────────────────
-  YYYY-MM-DD  │ Initial implementation
+  Date | Change
 ```
 
 ---

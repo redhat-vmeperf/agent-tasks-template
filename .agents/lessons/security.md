@@ -4,13 +4,7 @@ Security-specific patterns for threat modeling, finding severity, boundary desig
 
 **Relevant to:** Any agent performing threat modeling, security review, audit, or designing trust boundaries and data framing.
 
----
-
-## Lesson Format
-
-```
-- [Theme] Pattern observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern observed -> What to do differently -> Why it matters`
 
 ---
 

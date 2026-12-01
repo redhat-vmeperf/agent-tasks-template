@@ -6,21 +6,7 @@
 **Output:** Security Architecture Review (SAR)
 **Human gate:** Yes — human reviews and approves/revises/rejects the SAR before Gate 3 begins
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│          │  ◄ YOU   │          │          │             │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-Approved ADR ──► Threat Model ──► SAR ──► Human Approval ──► Gate 3
-```
+**Position:** Gate 2 of the 7-gate pipeline. Approved ADR → Threat Model → SAR → Human Approval → Gate 3.
 
 ---
 
@@ -52,25 +38,18 @@ Map every component, interface, and data flow from the ADR. Identify all trust b
 
 ```
 STRIDE Reference
-─────────────────────────────────────────────────────────────────
-  S  Spoofing          Can an attacker impersonate a legitimate
-                       user, service, or component?
-
-  T  Tampering         Can an attacker modify data in transit
-                       or at rest without detection?
-
-  R  Repudiation       Can an actor deny performing an action,
-                       and would there be evidence to refute it?
-
+  S  Spoofing          Can an attacker impersonate a legitimate user,
+                       service, or component?
+  T  Tampering         Can an attacker modify data in transit or at rest
+                       without detection?
+  R  Repudiation       Can an actor deny performing an action, and would
+                       there be evidence to refute it?
   I  Information       Can an attacker access data they are not
      Disclosure        authorized to see?
-
-  D  Denial of         Can an attacker degrade or eliminate
-     Service           availability for legitimate users?
-
+  D  Denial of         Can an attacker degrade or eliminate availability
+     Service           for legitimate users?
   E  Elevation of      Can an attacker gain more privileges than
      Privilege         they were granted?
-─────────────────────────────────────────────────────────────────
 ```
 
 ### Step 4: Apply the Security Principles Checklist
@@ -107,70 +86,47 @@ ADR Reference: [ADR title and date]
 Status: Proposed
 Cynefin Domain: [Inherited from ADR]
 
-────────────────────────────────────────────────────────────
-
 ## Attack Surface Map
-
-[UTF-8 diagram showing actual components from the ADR,
-with trust boundaries marked and every entry point labeled.]
-
+[UTF-8 diagram of actual components from the ADR, trust boundaries
+marked, every entry point labeled.]
   ► [entry point]   ─ inputs crossing into a higher-trust zone
   ⊘ [trust boundary] ─ explicit boundary between trust levels
   ⇢ [data flow]     ─ direction of data movement
 
-────────────────────────────────────────────────────────────
-
 ## Threat Model: STRIDE Analysis
-
 ### Component / Boundary: [Name]
-
-  Spoofing:           [Threat or "No findings"]
-  Tampering:          [Threat or "No findings"]
-  Repudiation:        [Threat or "No findings"]
-  Information Disclosure: [Threat or "No findings"]
-  Denial of Service:  [Threat or "No findings"]
-  Elevation of Privilege: [Threat or "No findings"]
-
-────────────────────────────────────────────────────────────
+  Spoofing:                [Threat or "No findings"]
+  Tampering:               [Threat or "No findings"]
+  Repudiation:             [Threat or "No findings"]
+  Information Disclosure:  [Threat or "No findings"]
+  Denial of Service:       [Threat or "No findings"]
+  Elevation of Privilege:  [Threat or "No findings"]
 
 ## Findings
-
 Severity definitions and resolution policy:
-
-  ██ CRITICAL   Full system compromise, data breach, or total
-                availability loss. MUST BE MITIGATED. Engineering
-                does not begin until mitigation is accepted.
-
-  █▓ HIGH       Significant harm to data integrity, confidentiality,
-                or availability. MUST BE MITIGATED.
-
+  ██ CRITICAL   Full system compromise, data breach, or total availability
+                loss. MUST BE MITIGATED. Engineering does not begin until
+                mitigation is accepted.
+  █▓ HIGH       Significant harm to data integrity, confidentiality, or
+                availability. MUST BE MITIGATED.
   ▓░ MEDIUM     Meaningful risk. MUST BE MITIGATED before Gate 7.
-
   ░░ LOW        Minor risk. Human decides at this gate.
-
   ·· INFO       Observation without direct exploitation path. Human decides.
 
-─────────────────────────────────────────────────────────────────
 Policy: Critical + High + Medium = required mitigation (non-negotiable)
         Low + Info = human decision at gate
-─────────────────────────────────────────────────────────────────
 
 ### Finding SEC-001: [Short title]
-
   Severity:    [CRITICAL | HIGH | MEDIUM | LOW | INFO]
   STRIDE:      [S | T | R | I | D | E]
   Component:   [Affected component or trust boundary]
-
   What is possible:   [Describe the attack scenario]
   Attack vector:      [How does the attacker reach this?]
   Impact:             [Worst-case outcome if exploited]
   Existing controls:  [Controls in the ADR design, or "None"]
   Required mitigation: [Specific, actionable remediation]
 
-────────────────────────────────────────────────────────────
-
 ## Security Principles Assessment
-
   □ Least Privilege      [PASS | CONCERN | FAIL — brief note]
   □ Defense in Depth     [PASS | CONCERN | FAIL — brief note]
   □ Fail-Safe Defaults   [PASS | CONCERN | FAIL — brief note]
@@ -181,36 +137,23 @@ Policy: Critical + High + Medium = required mitigation (non-negotiable)
   □ Audit/Accountability [PASS | CONCERN | FAIL — brief note]
   □ Dependency Risk      [PASS | CONCERN | FAIL — brief note]
 
-────────────────────────────────────────────────────────────
-
 ## Gate 2 Summary
-
   Total findings:
-    ██ CRITICAL: N   █▓ HIGH: N   ▓░ MEDIUM: N
-    ░░ LOW: N        ·· INFO: N
-
+    ██ CRITICAL: N   █▓ HIGH: N   ▓░ MEDIUM: N   ░░ LOW: N   ·· INFO: N
   Required mitigations (Critical + High + Medium):
     [List SEC-NNN IDs and descriptions, or "None"]
-
   Human decision required (Low + Info):
     [List SEC-NNN IDs with decision needed, or "None"]
-
   Engineering gate status:
     ✓ READY — No Critical/High/Medium findings
     ✗ BLOCKED — [N] required mitigations must be resolved first
 
 ## Requirements Compliance Status
-
   [For each security-relevant requirement, state COMPLIANT or
    NON-COMPLIANT with finding reference]
 
-────────────────────────────────────────────────────────────
-
 ## Revision History
-
-  Date        | Change
-  ────────────┼──────────────────────────────────────
-  YYYY-MM-DD  │ Initial draft
+  Date | Change
 ```
 
 ---

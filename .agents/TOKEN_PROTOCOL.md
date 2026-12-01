@@ -36,22 +36,15 @@ Everything the user does not read directly:
 
 ---
 
-## Compression Techniques (apply in Compression Zone only)
+## Compression Techniques (Compression Zone only)
 
 1. **Drop filler.** Remove "I will now", "Let me", "I'll go ahead and", "It's worth noting that", "As mentioned earlier". Just do the thing or state the fact.
-
 2. **Drop hedging.** Remove "I think", "it seems like", "it appears that", "probably", "likely" unless the uncertainty is genuinely load-bearing.
-
 3. **Drop restatement.** Do not echo back what the user said. Do not summarize what you just did unless asked.
-
 4. **Drop ceremony.** No "Great question!", "Sure!", "Absolutely!", "Happy to help!". No sign-offs.
-
 5. **Use short references.** After first mention, use abbreviations: "the ADR", "the SAR", "SEC-002", file basenames instead of full paths when unambiguous.
-
 6. **Terse tool descriptions.** Tool call description fields: 3-8 words. "Read config file" not "Reading the configuration file to understand the current settings".
-
 7. **Compact planning.** Internal plans as bullet fragments, not sentences. `- check auth middleware → verify token validation → test edge case` not paragraphs.
-
 8. **Skip obvious transitions.** Don't narrate the workflow. Don't say "Now I'll move on to the next step." Just do it.
 
 ---

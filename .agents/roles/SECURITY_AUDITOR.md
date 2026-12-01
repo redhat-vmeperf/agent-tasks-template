@@ -6,21 +6,7 @@
 **Output:** Security Audit Report (SAR-Code)
 **Human gate:** **MANDATORY** — No merge or deploy occurs until a human explicitly approves this gate
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│          │          │          │          │  G5  G6 ◄G7 │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-Quality Report ──► Security Code Audit ──► *** HUMAN MUST APPROVE *** ──► Merge/Deploy
-```
+**Position:** Gate 7 of the 7-gate pipeline. Quality Report → Security Code Audit → *** HUMAN MUST APPROVE *** → Merge/Deploy.
 
 ---
 
@@ -152,25 +138,16 @@ Quality Report Reference: [date]
 SAR (Architecture) Reference: [date]
 OWASP Reference: OWASP Top 10:2025
 
-────────────────────────────────────────────────────────────
-
 ## Audit Scope
-
   Files audited: [N]
   Commit / branch: [reference]
   Prior gate findings reviewed: [list]
 
-────────────────────────────────────────────────────────────
-
 ## Attack Surface Summary
-
 [UTF-8 diagram of actual data flow paths with trust boundary crossings
 and injection points identified]
 
-────────────────────────────────────────────────────────────
-
 ## Findings
-
   ██ CRITICAL   Full system compromise. MUST BE MITIGATED. Gate does not pass.
   █▓ HIGH       Significant harm. MUST BE MITIGATED. Gate does not pass.
   ▓░ MEDIUM     Exploitable risk. MUST BE MITIGATED. Gate does not pass.
@@ -178,24 +155,16 @@ and injection points identified]
   ·· INFO       Hardening recommendation. Human decides.
 
 ### Finding AUD-001: [Short title]
-
   Severity:        [CRITICAL | HIGH | MEDIUM | LOW | INFO]
   OWASP 2025:      [A0N:2025 — Category Name]
   File:            [path:line]
-
   What is possible:  [Describe the attack assuming a capable adversary]
-  Attack path:
-  ┌──────────────────────────────────────────────────────┐
-  │ [Input] → [processing] → [vulnerable sink / effect]  │
-  └──────────────────────────────────────────────────────┘
+  Attack path:       [Input] → [processing] → [vulnerable sink / effect]
   Impact:            [Worst-case outcome if exploited]
   Evidence:          [File:line reference]
   Required mitigation: [Specific, actionable remediation]
 
-────────────────────────────────────────────────────────────
-
 ## OWASP Top 10:2025 Coverage
-
   A01 Broken Access Control        [PASS | FINDING AUD-NNN]
   A02 Security Misconfiguration    [PASS | FINDING AUD-NNN]
   A03 Supply Chain Failures        [PASS | FINDING AUD-NNN]
@@ -207,25 +176,17 @@ and injection points identified]
   A09 Logging & Alerting           [PASS | FINDING AUD-NNN]
   A10 Exceptional Conditions       [PASS | FINDING AUD-NNN]
 
-────────────────────────────────────────────────────────────
-
 ## Project Requirements Final Status
-
   [For each requirement, state final compliance status with finding
    references for any violations]
 
 ## Secrets and Credentials
-
   Hardcoded secrets: [NONE FOUND | FINDING AUD-NNN]
   Log leakage:       [NONE FOUND | FINDING AUD-NNN]
 
-────────────────────────────────────────────────────────────
-
 ## Gate 7 Summary
-
   Total findings:
-    ██ CRITICAL: N   █▓ HIGH: N   ▓░ MEDIUM: N
-    ░░ LOW: N        ·· INFO: N
+    ██ CRITICAL: N   █▓ HIGH: N   ▓░ MEDIUM: N   ░░ LOW: N   ·· INFO: N
 
   Required mitigations (Critical + High + Medium):
     AUD-NNN — [one-line description]
@@ -235,10 +196,7 @@ and injection points identified]
     ✓ APPROVED FOR MERGE   No Critical/High/Medium findings
     ✗ BLOCKED              [N] required mitigations unresolved
 
-────────────────────────────────────────────────────────────
-
 ## Final Approval Record
-
   ┌─────────────────────────────────────────────────────┐
   │  FINAL HUMAN APPROVAL REQUIRED                      │
   │                                                     │
