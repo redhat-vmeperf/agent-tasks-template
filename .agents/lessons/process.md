@@ -4,13 +4,7 @@ Patterns for gate flow, finding resolution, proportionality, and reducing revisi
 
 **Relevant to:** Any agent operating within a gated pipeline, handling findings, or managing approval flow.
 
----
-
-## Lesson Format
-
-```
-- [Theme] Pattern observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern observed -> What to do differently -> Why it matters`
 
 ---
 

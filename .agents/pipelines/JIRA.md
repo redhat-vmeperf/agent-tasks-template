@@ -12,36 +12,24 @@ For tasks that produce code, tests, or deployments, use the SDLC pipeline (`.age
  Task Input
      │
      ▼
-┌──────────────────────────────────────────────────────────────┐
-│                     JIRA PIPELINE                             │
-│                                                              │
-│  ┌──────────┐     ┌──────────┐     ┌──────────┐             │
-│  │  Gate 1   │     │  Gate 2   │     │  Gate 3   │             │
-│  │  PLAN     │────►│  DRAFT    │────►│  REVIEW   │             │
-│  │           │     │           │     │           │             │
-│  │ Classify  │     │ Write all │     │ Content + │             │
-│  │ Decompose │     │ ticket    │     │ security  │             │
-│  │ ◄HUMAN►   │     │ content   │     │ ◄HUMAN►   │             │
-│  └──────────┘     └──────────┘     └────┬─────┘             │
-│                                         │                    │
-└─────────────────────────────────────────┼────────────────────┘
-                                          │
-                                          ▼
-                                    CREATE TICKETS
-                                    (human-approved)
+┌──────────────────────────────────────────────────────────┐
+│  Gate 1      Gate 2       Gate 3                         │
+│  PLAN   →   DRAFT    →   REVIEW                          │
+│  Classify    Write all    Content +                      │
+│  Decompose   ticket       security                       │
+│  ◄HUMAN►     content      ◄HUMAN►                        │
+│                          └──► CREATE TICKETS             │
+│                               (human-approved)           │
+└──────────────────────────────────────────────────────────┘
 ```
 
-**Human gates** (◄HUMAN►): Pipeline does not advance without explicit human approval.
+**Human gates** (◄HUMAN►): pipeline does not advance without explicit human approval.
 
-**Gate 1** is mandatory: no ticket content is drafted until a human approves the plan.
-
-**Gate 3** is mandatory: no tickets are created until a human approves the final review.
+**Gate 1** is mandatory: no ticket content is drafted until a human approves the plan. **Gate 3** is mandatory: no tickets are created until a human approves the final review.
 
 ---
 
 ## Common Files (All Gates Load First)
-
-Every gate reads these files before beginning work:
 
 ```
 .agents/CYNEFIN.md        <- Cynefin framework: classify before responding
@@ -56,24 +44,14 @@ Requirements violations are **always findings** at gates where they are enforced
 
 ## Gate Definitions
 
----
-
 ### Gate 1: Plan
 
-```
-Input:       Task description
-Output:      Ticket Plan
-Gate type:   MANDATORY human approval — no drafting begins without this
-```
+Input: task description · Output: Ticket Plan · **MANDATORY human approval — no drafting begins without this.**
 
-**Agent instructions:**
-
-You are the Planner. Read `.agents/CYNEFIN.md`, `.agents/PERSONALITY.md`, `.agents/LESSONS.md`, and `.agents/REQUIREMENTS.md` first.
-
-Your task:
+**Agent instructions:** You are the Planner. Read the common files first. Your task:
 1. Classify the incoming request using the Cynefin framework (see `.agents/CYNEFIN.md` for heuristics)
-2. Determine the ticket decomposition strategy: what tickets to create, what type each is (epic, story, task, sub-task), how they relate to each other, and what priority order they should be created in
-3. Identify security flags: note any areas where ticket content could inadvertently include sensitive data (credentials, internal URLs, infrastructure details, access control specifics)
+2. Determine the ticket decomposition strategy: what tickets to create, what type each is (epic, story, task, sub-task), how they relate, and what priority order they should be created in
+3. Identify security flags: areas where ticket content could inadvertently include sensitive data (credentials, internal URLs, infrastructure details, access control specifics)
 4. Surface open questions that need human input before drafting
 5. Produce the Ticket Plan
 
@@ -88,65 +66,44 @@ Cynefin Domain: [Clear | Complicated | Complex | Chaotic]
 Domain Justification: [2-4 sentences]
 
 ## Ticket Decomposition
-
-[Describe the planned ticket structure. Use a tree diagram for
-hierarchical relationships.]
-
+[Planned ticket structure; tree diagram for hierarchical relationships.]
   EPIC: [title]
   ├── STORY: [title]
   ├── STORY: [title]
   └── TASK: [title]
 
 ## Ticket Summary Table
-
-| # | Type  | Summary                    | Priority | Dependencies |
-|---|-------|----------------------------|----------|--------------|
-| 1 | Epic  | [summary]                  | [H/M/L]  | None         |
-| 2 | Story | [summary]                  | [H/M/L]  | #1           |
+| # | Type  | Summary    | Priority | Dependencies |
+|---|-------|------------|----------|--------------|
+| 1 | Epic  | [summary]  | [H/M/L]  | None         |
+| 2 | Story | [summary]  | [H/M/L]  | #1           |
 
 ## Security Flags
-
   [Flag 1: description of sensitive data risk]
   [Or: "No security flags identified."]
 
 ## Open Questions
-
   ? [Question needing human input]
   [Or: "All questions resolved."]
 ```
 
 Present the Ticket Plan to the human and await approval before advancing to Gate 2.
 
-**Gate 1 approval prompt:**
-
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  GATE 1: TICKET PLAN                                        │
-│                                                             │
-│  The Ticket Plan above is ready for your review.            │
-│                                                             │
-│  Please select:                                             │
-│    A) Approve — proceed to Draft                            │
-│    B) Revise — provide feedback; plan will be updated       │
-│    C) Reject — provide reason; task will be re-scoped       │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│  GATE 1: TICKET PLAN                                │
+│  The Ticket Plan above is ready for your review.    │
+│    A) Approve — proceed to Draft                    │
+│    B) Revise — feedback; plan will be updated       │
+│    C) Reject — reason; task will be re-scoped       │
+└─────────────────────────────────────────────────────┘
 ```
-
----
 
 ### Gate 2: Draft
 
-```
-Input:       Approved Ticket Plan from Gate 1
-Output:      Complete ticket content + Draft Report
-Gate type:   No direct human gate — output goes to Gate 3
-```
+Input: approved Ticket Plan from Gate 1 · Output: complete ticket content + Draft Report · No direct human gate — output goes to Gate 3.
 
-**Agent instructions:**
-
-You are the Drafter. Read `.agents/CYNEFIN.md`, `.agents/PERSONALITY.md`, `.agents/LESSONS.md`, and `.agents/REQUIREMENTS.md` first.
-
-Your task:
+**Agent instructions:** You are the Drafter. Read the common files first. Your task:
 1. Write all ticket content exactly as specified in the approved Ticket Plan
 2. For each ticket, produce: summary, description, acceptance criteria, labels, and components
 3. Follow the Jira content standards below
@@ -191,35 +148,21 @@ Date: YYYY-MM-DD
 Ticket Plan Reference: [date]
 
 ## Tickets Drafted
-
   [N] tickets drafted ([breakdown by type])
 
 ## Deviations from Plan
-
   [If none: "None — draft matches approved plan."]
 
 ## Items for Review Attention
-
-  [Flag any areas where acceptance criteria testability is uncertain,
-   where descriptions required assumptions, or where security flags
-   from the plan needed special handling.]
+  [Acceptance-criteria testability uncertainty, assumptions made,
+   security flags needing special handling]
 ```
-
----
 
 ### Gate 3: Review
 
-```
-Input:       Draft Report + all ticket content from Gate 2
-Output:      Review Report
-Gate type:   MANDATORY human approval — no tickets created without this
-```
+Input: Draft Report + all ticket content from Gate 2 · Output: Review Report · **MANDATORY human approval — no tickets created without this.**
 
-**Agent instructions:**
-
-You are the Reviewer. Read `.agents/CYNEFIN.md`, `.agents/PERSONALITY.md`, `.agents/LESSONS.md`, and `.agents/REQUIREMENTS.md` first.
-
-Your task is to review all ticket content across two mandatory dimensions: Content Quality and Security. Both dimensions must be evaluated. Produce the Review Report and present it to the human for final approval.
+**Agent instructions:** You are the Reviewer. Read the common files first. Review all ticket content across two mandatory dimensions — Content Quality and Security; both must be evaluated. Produce the Review Report and present it to the human for final approval.
 
 **Dimension 1: Content Quality**
 
@@ -267,32 +210,22 @@ Date: YYYY-MM-DD
 Draft Report Reference: [date]
 
 ## Summary
-
-  Tickets reviewed: [N]
-  Required changes: [N]
-  Suggestions: [N]
+  Tickets reviewed: [N]   Required changes: [N]   Suggestions: [N]
 
 ## Content Quality
-
   [Checklist results. Findings listed with classification.]
 
 ## Security Check
-
   [Checklist results. Findings listed with classification.]
 
 ## Findings
-
-  [Detailed findings, if any]
-
-  ┌────────────────────────────────────────────────────────┐
-  │ RV-001 ✗ REQUIRED                                      │
-  │                                                        │
-  │ [Description — specific, not vague]                    │
-  │ Suggested fix: [actionable guidance]                   │
-  └────────────────────────────────────────────────────────┘
+  ┌────────────────────────────────────────────────┐
+  │ RV-001 ✗ REQUIRED                              │
+  │ [Description — specific, not vague]            │
+  │ Suggested fix: [actionable guidance]           │
+  └────────────────────────────────────────────────┘
 
 ## Review Verdict
-
   Required changes:
     RV-NNN — [one-line description]
     [If none: "None — cleared for ticket creation."]
@@ -303,19 +236,14 @@ Draft Report Reference: [date]
     ✗ BLOCKED          [N] required changes must be resolved
 ```
 
-**Gate 3 approval prompt:**
-
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  GATE 3: FINAL REVIEW — MANDATORY APPROVAL                  │
-│                                                             │
-│  Required changes: [N]   Suggestions: [N]                   │
-│                                                             │
-│  Please select:                                             │
-│    A) Approve — CLEARED FOR TICKET CREATION                 │
-│    B) Request changes — drafter resolves and re-submits     │
-│    C) Reject — provide reason                               │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│  GATE 3: FINAL REVIEW — MANDATORY APPROVAL          │
+│  Required changes: [N]   Suggestions: [N]           │
+│    A) Approve — CLEARED FOR TICKET CREATION         │
+│    B) Request changes — drafter re-submits          │
+│    C) Reject — provide reason                       │
+└─────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -338,8 +266,7 @@ Every gate completion appends a timestamped entry to the audit trail in `.sdlc/a
 
 ```
 Gate 2 discovers plan error     -> Return to Gate 1
-Gate 3 finds required changes   -> Return to Gate 2 for fix,
-                                   then re-run Gate 3
+Gate 3 finds required changes   -> Return to Gate 2 for fix, then re-run Gate 3
 ```
 
 ---

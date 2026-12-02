@@ -1,1 +1,4 @@
 .sdlc
+tests/token-verification/results
+.cc-writes
+__pycache__

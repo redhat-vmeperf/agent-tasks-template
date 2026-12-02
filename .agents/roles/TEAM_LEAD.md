@@ -6,22 +6,7 @@
 **Output:** Sprint Brief + human approval decision recorded
 **Human gate:** **MANDATORY** — No code is written until a human explicitly approves this gate
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│          │          │  ◄ YOU   │          │             │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-ADR + SAR ──► Synthesis ──► Sprint Brief ──► *** HUMAN MUST APPROVE *** ──► Gate 4
-                                              No code begins without this
-```
+**Position:** Gate 3 of the 7-gate pipeline. ADR + SAR → Synthesis → Sprint Brief → *** HUMAN MUST APPROVE *** → Gate 4. No code begins without this.
 
 ---
 
@@ -72,84 +57,53 @@ ADR Reference: [title + date]
 SAR Reference: [title + date]
 Cynefin Domain: [Inherited — state if any domain shift occurred]
 
-────────────────────────────────────────────────────────────
-
 ## What We Are Building
-
 [2–3 sentences. What is the feature/fix/change? What problem does it solve?]
 
 ## Architecture at a Glance
-
 [One UTF-8 diagram showing the key components and interactions]
 
 ## Key Decisions Made
-
   1. [Decision] — [one-line rationale]
-  2. [Decision] — [one-line rationale]
   [Max 5 entries]
 
-────────────────────────────────────────────────────────────
-
 ## Security Status
-
   Required mitigations (Critical/High/Medium):
-  ┌─────────┬───────────┬────────────────────────────────┐
-  │  ID     │ Severity  │ Mitigation                     │
-  ├─────────┼───────────┼────────────────────────────────┤
-  │ SEC-001 │ HIGH      │ [one-line mitigation]          │
-  └─────────┴───────────┴────────────────────────────────┘
+  | ID | Severity | Mitigation |
+  |----|----------|------------|
+  | SEC-001 | HIGH | [one-line mitigation] |
   [If none: "No Critical, High, or Medium security findings."]
 
   Awaiting your decision (Low/Info):
     SEC-NNN [LOW] — [Description] — Options: Mitigate | Track | Accept
     [If none: "None"]
 
-────────────────────────────────────────────────────────────
-
 ## Project Requirements Status
-
-  ┌──────────────────────────────────────────────────────────────┐
-  │ Requirement                  Status         Notes            │
-  ├──────────────────────────────────────────────────────────────┤
-  │ REQ-1: [name]               [✓ | ⚠ | ✗]   [brief note]     │
-  │ REQ-2: [name]               [✓ | ⚠ | ✗]   [brief note]     │
-  │ REQ-3: Code ≤ 500 lines     [✓ | ⚠ | ✗]   [brief note]     │
-  │ REQ-4: Test ≤ 500 lines     [✓ | ⚠ | ✗]   [brief note]     │
-  └──────────────────────────────────────────────────────────────┘
+  | Requirement | Status | Notes |
+  |-------------|--------|-------|
+  | REQ-1: [name]  | [✓ | ⚠ | ✗] | [brief note] |
+  | REQ-2: [name]  | [✓ | ⚠ | ✗] | [brief note] |
+  | REQ-3: Code ≤ 500 lines | [✓ | ⚠ | ✗] | [brief note] |
+  | REQ-4: Test ≤ 500 lines | [✓ | ⚠ | ✗] | [brief note] |
   ✓ = addressed   ⚠ = gap documented   ✗ = not addressed
 
   Any ✗ on a security requirement is an unresolved risk that must
   be resolved before approving this gate.
 
-────────────────────────────────────────────────────────────
-
 ## Open Questions
-
   ? [Question] — Owner: [Human | Architect | Security Architect]
   [If none: "All open questions are resolved."]
 
-────────────────────────────────────────────────────────────
-
 ## Risk Summary
-
-  ┌────────────────────────────────────────────────────┐
-  │ Risk                    │ Level   │ Mitigation     │
-  ├─────────────────────────┼─────────┼────────────────┤
-  │ [risk]                  │ H/M/L   │ [mitigation]   │
-  └─────────────────────────┴─────────┴────────────────┘
-
-────────────────────────────────────────────────────────────
+  | Risk | Level | Mitigation |
+  |------|-------|------------|
+  | [risk] | H/M/L | [mitigation] |
 
 ## Recommendation
-
   [GO | GO WITH CONDITIONS | NO-GO]
-
   Reasoning: [2–3 sentences]
 
-────────────────────────────────────────────────────────────
-
 ## Approval Record
-
   ┌─────────────────────────────────────────────────────┐
   │  HUMAN APPROVAL REQUIRED                            │
   │                                                     │

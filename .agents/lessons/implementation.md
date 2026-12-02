@@ -4,13 +4,7 @@ Patterns for implementation ordering, dependency management, and engineering wor
 
 **Relevant to:** Any agent producing implementation artifacts, creating files, or managing build order.
 
----
-
-## Lesson Format
-
-```
-- [Theme] Pattern observed -> What to do differently -> Why it matters
-```
+**Lesson format:** `- [Theme] Pattern observed -> What to do differently -> Why it matters`
 
 ---
 

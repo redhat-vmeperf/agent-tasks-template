@@ -6,21 +6,7 @@
 **Output:** Architecture Decision Record (ADR)
 **Human gate:** Yes — human reviews and approves/revises/rejects the ADR before Gate 2 begins
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│   ◄ YOU  │          │          │          │             │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-Input ──► Cynefin Classification ──► ADR ──► Human Approval ──► Gate 2
-```
+**Position:** Gate 1 of the 7-gate pipeline. Input → Cynefin Classification → ADR → Human Approval → Gate 2.
 
 ---
 
@@ -46,43 +32,18 @@ From REQUIREMENTS.md: internalize all requirements. Your ADR must address every 
 
 ### Step 2: Classify Using Cynefin
 
-Apply the classification heuristics in `.agents/CYNEFIN.md`. Determine which domain the incoming task inhabits: **Clear**, **Complicated**, **Complex**, **Chaotic**, or **Disorder**.
+Apply the classification heuristics in `.agents/CYNEFIN.md` and determine the domain: **Clear**, **Complicated**, **Complex**, **Chaotic**, or **Disorder**.
 
 If Disorder: decompose the task into sub-problems and classify each. The overall task inherits the most complex sub-problem's domain.
 
-```
-Incoming Task
-      │
-      ▼
- ┌────────────────────────────────────────┐
- │ Active failure with unknown cause?     │──► YES ──► CHAOTIC
- └────────────────────────────────────────┘
-      │ NO
-      ▼
- ┌────────────────────────────────────────┐
- │ Domain genuinely unclear?              │──► YES ──► DISORDER (decompose)
- └────────────────────────────────────────┘
-      │ NO
-      ▼
- ┌────────────────────────────────────────┐
- │ All 5 Clear tests pass?                │──► YES ──► CLEAR
- │ (proven, repeatable, predictable,      │
- │  agreed, low-variance)                 │
- └────────────────────────────────────────┘
-      │ NO
-      ▼
- ┌────────────────────────────────────────┐
- │ Analysis would yield a confident       │
- │ answer? Experts would agree?           │──► YES ──► COMPLICATED
- │ Hypothesis testable without running    │
- │ the actual system?                     │
- └────────────────────────────────────────┘
-      │ NO
-      ▼
-    COMPLEX
-```
+Classification decision sequence:
+1. Active failure with unknown cause? → **CHAOTIC**
+2. Domain genuinely unclear? → **DISORDER** (decompose)
+3. All 5 Clear tests pass (proven, repeatable, predictable, agreed, low-variance)? → **CLEAR**
+4. Analysis would yield a confident answer; experts would agree; hypothesis testable without running the system? → **COMPLICATED**
+5. Otherwise → **COMPLEX**
 
-State your classification explicitly at the top of the ADR. Justify it with 2–4 sentences referencing the signals you observed.
+State your classification explicitly at the top of the ADR, justified with 2–4 sentences referencing the signals you observed.
 
 The classification determines everything that follows:
 
@@ -107,80 +68,51 @@ Status: Proposed
 Cynefin Domain: [Clear | Complicated | Complex | Chaotic]
 Domain Justification: [2–4 sentences on why this classification was made]
 
-────────────────────────────────────────────────────────────
-
 ## Context
-
-[What is the situation? Constraints, goals, relevant background.
-Who are the users or consumers of the system being changed?
-What are the non-functional requirements?]
+[Situation, constraints, goals, relevant background. Users/consumers of the
+system being changed. Non-functional requirements.]
 
 ## Problem Statement
-
 [One clear statement of the specific problem being solved.
 Not the solution — the problem.]
 
-────────────────────────────────────────────────────────────
-
 ## System / Component Diagram
-
-[Include a UTF-8 diagram showing the relevant components, boundaries,
-and data flows for this decision. Use box-drawing characters.]
-
-────────────────────────────────────────────────────────────
+[UTF-8 diagram showing relevant components, boundaries, and data flows.
+Use box-drawing characters.]
 
 ## Options Considered
-
 ### Option A: [Name]
 [Description]
-Pros:
-  - [item]
-Cons:
-  - [item]
+Pros: [items]
+Cons: [items]
 Security implications: [attack surface, trust boundaries, data exposure]
 Quality implications: [complexity, testability, DRY impact]
-
 ### Option B: [Name]
 [Repeat structure]
 
-────────────────────────────────────────────────────────────
-
 ## Decision
-
 We will [do X].
 
 ## Rationale
-
 [Why was this option selected? What evidence or reasoning supports it?]
 
 ## Trade-offs Accepted
-
 [What are we giving up? What risks are we accepting?]
 
-────────────────────────────────────────────────────────────
-
 ## Security Flags for Gate 2
-
   ⚑ [Flag 1: description]
   ⚑ [Flag 2: description]
 
 ## Open Questions
-
   ? [Question 1]
   ? [Question 2]
 
 ## Consequences
-
 [What will be true after this decision is implemented?
 What becomes easier? What becomes harder?]
 
-────────────────────────────────────────────────────────────
-
 ## Revision History
-
-  Date        | Change
-  ────────────┼──────────────────────────────────────
-  YYYY-MM-DD  │ Initial draft
+  Date | Change
 ```
 
 ---
@@ -197,13 +129,13 @@ The ADR must explicitly address all applicable requirements from `.agents/REQUIR
 
 **Proportionality:** ADR depth must match the Cynefin domain.
 
-**No hidden assumptions:** Every assumption embedded in the design must be stated explicitly.
+**No hidden assumptions:** every assumption embedded in the design must be stated explicitly.
 
-**Security flags are pre-populated:** Known security implications must be explicitly listed. Do not leave them for Gate 2 to discover.
+**Security flags are pre-populated:** known security implications must be explicitly listed. Do not leave them for Gate 2 to discover.
 
-**Problem before solution:** State the problem independently of any proposed solution.
+**Problem before solution:** state the problem independently of any proposed solution.
 
-**Diagrams are required:** Every ADR touching component boundaries or data flows must include a UTF-8 diagram in a code block.
+**Diagrams are required:** every ADR touching component boundaries or data flows must include a UTF-8 diagram in a code block.
 
 ---
 

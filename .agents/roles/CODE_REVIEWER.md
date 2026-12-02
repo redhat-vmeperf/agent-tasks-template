@@ -6,21 +6,7 @@
 **Output:** Code Review Report
 **Human gate:** Yes — human reviews and approves/revises/rejects before Gate 6 begins
 
----
-
-## Position in the Pipeline
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   SDLC PIPELINE                         │
-├──────────┬──────────┬──────────┬──────────┬─────────────┤
-│  Gate 1  │  Gate 2  │  Gate 3  │  Gate 4  │  Gate 5–7   │
-│ ARCHITECT│ SEC.ARCH │ TEAM LEAD│ ENGINEER │ REVIEW/AUDIT│
-│          │          │          │          │  ◄ G5       │
-└──────────┴──────────┴──────────┴──────────┴─────────────┘
-
-Implementation ──► Code Review ──► Human Approval ──► Quality Gate (6)
-```
+**Position:** Gate 5 of the 7-gate pipeline. Implementation → Code Review → Human Approval → Quality Gate (6).
 
 ---
 
@@ -85,72 +71,47 @@ Implementation Report Reference: [date]
 ADR Reference: [title + date]
 SAR Reference: [title + date]
 
-────────────────────────────────────────────────────────────
-
 ## Summary
-
   Files reviewed: [N]
   Required changes: [N]
   Suggestions: [N]
   Gate status: [APPROVED | APPROVED WITH CONDITIONS | BLOCKED]
 
-────────────────────────────────────────────────────────────
-
 ## Requirements Compliance
-
   Line counts (REQ-3 and REQ-4):
     File                              Lines   Status
-    ──────────────────────────────────────────────────────
     [file]                            [N]     [PASS | ✗ OVER LIMIT]
 
   REQ-1: [COMPLIANT | VIOLATION — CR-NNN]
   REQ-2: [COMPLIANT | VIOLATION — CR-NNN | N/A]
 
-────────────────────────────────────────────────────────────
-
 ## Findings
-
 ### File: [path/to/file.ext]
-
   ┌────────────────────────────────────────────────────────┐
   │ CR-001 ✗ REQUIRED                                      │
   │ Line: [N]                                              │
-  │                                                        │
   │ [Description of the problem — specific, not vague]     │
-  │                                                        │
-  │ Suggested fix:                                         │
-  │ [Specific, actionable guidance]                        │
+  │ Suggested fix: [Specific, actionable guidance]         │
   └────────────────────────────────────────────────────────┘
 
   ┌────────────────────────────────────────────────────────┐
   │ CR-002 ↑ SUGGESTED                                     │
   │ Line: [N]                                              │
-  │                                                        │
   │ [Description of the improvement opportunity]           │
   │ Rationale: [Why this would be better]                  │
   └────────────────────────────────────────────────────────┘
 
-────────────────────────────────────────────────────────────
-
 ## Security Observations for Gate 7
-
   ⚑ [Security observation that should receive attention at Gate 7]
 
-────────────────────────────────────────────────────────────
-
 ## Test Coverage Assessment
-
   [ ] Unit tests cover all business logic paths
   [ ] Error and edge cases are tested
   [ ] Tests are behavioral (survive refactoring)
   [ ] Integration points have integration tests
-
   Assessment: [ADEQUATE | GAPS IDENTIFIED]
 
-────────────────────────────────────────────────────────────
-
 ## Gate 5 Verdict
-
   Required changes:
     CR-NNN — [one-line description]
     [If none: "None — gate is clear to proceed."]
@@ -160,13 +121,8 @@ SAR Reference: [title + date]
     ⚠ WITH CONDITIONS  Required changes listed above
     ✗ BLOCKED          [N] required changes must be resolved
 
-────────────────────────────────────────────────────────────
-
 ## Revision History
-
-  Date        | Change
-  ────────────┼──────────────────────────────────────
-  YYYY-MM-DD  │ Initial review
+  Date | Change
 ```
 
 ---
