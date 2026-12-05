@@ -20,7 +20,7 @@ Full requirement descriptions are in `.agents/requirements/`. Each file contains
 | REQ-6 | External context file security review | 1-7 (all gates)   | [REQ-006.md](requirements/REQ-006.md) |
 | REQ-7 | Use .test TLD in all testing contexts | 1-7 (all gates)   | [REQ-007.md](requirements/REQ-007.md) |
 | REQ-8 | Agent file line limit: 500 review / 750 hard *(only when modifying `.agents/` files)* | 4, 5, 6 | [REQ-008.md](requirements/REQ-008.md) |
-| REQ-9 | PQC cryptographic posture: TLS 1.3 min, PQC hybrid for greenfield, 5-source verification *(only when session involves TLS/crypto)* | 1–7 (all gates) | [REQ-009.md](requirements/REQ-009.md) |
+| REQ-9 | PQC cryptographic posture: TLS 1.3 min, PQC key exchange (ML-KEM-1024 default) for greenfield, 5-source verification *(only when session involves TLS/crypto)* | 1–7 (all gates) | [REQ-009.md](requirements/REQ-009.md) |
 
 ---
 
